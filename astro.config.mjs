@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: "https://arisris.com",
+  session: false,
   integrations: [sitemap()],
   redirects: {
     "/code": "/posts",
@@ -15,7 +16,6 @@ export default defineConfig({
   },
   adapter: cloudflare({
     imageService: "compile",
-    sessionKVBindingName: "SESSION",
   }),
   devToolbar: {
     enabled: true,
