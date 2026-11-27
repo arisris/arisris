@@ -138,12 +138,11 @@ const apps = [
             let out = '';
             let i = 0;
             let charPos = 0;
-            let currentToken = '';
-            let inTag = false;
             codeEl.innerHTML = '';
             cursor.style.display = 'inline-block';
 
             function typeNext() {
+              if (!codeEl || !cursor) return;
               if (i >= tokens.length) {
                 cursor.classList.add('animate-pulse');
                 // blink then fade after 2s

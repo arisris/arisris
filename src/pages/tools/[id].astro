@@ -1,7 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { tools } from "../../data/tools";
-import Base64Tool from "../../components/tools/Base64Tool.astro";
+import { tools } from "../../lib/registry";
 
 // Pre-render static paths (default behavior for static output, explicitly ensuring dynamic routes work)
 export function getStaticPaths() {
@@ -12,6 +11,7 @@ export function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
+const Component = tool.Component;
 ---
 
 <Layout title={`${tool.name} - Online Tools | Aris Riswanto`} description={tool.description}>
@@ -35,13 +35,7 @@ const { tool } = Astro.props;
     </header>
 
     <main class="min-h-[400px]">
-      {tool.id === 'base64' && <Base64Tool />}
-      {/* Fallback for components that might not be built yet */}
-      {tool.id !== 'base64' && (
-        <div class="p-8 text-center rounded-2xl border border-dashed border-neutral-200 dark:border-neutral-800">
-          <p class="text-neutral-500 dark:text-neutral-400">This tool is under construction.</p>
-        </div>
-      )}
+      <Component />
     </main>
   </div>
 </Layout>

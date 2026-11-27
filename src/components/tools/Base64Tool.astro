@@ -1,5 +1,13 @@
 ---
 // src/components/tools/Base64Tool.astro
+import type { ToolMetadata } from "../../lib/registry";
+
+export const metadata: ToolMetadata = {
+  id: "base64",
+  name: "Base64 Encode/Decode",
+  description: "Easily encode and decode strings to and from Base64 format online. Supports UTF-8 characters.",
+  icon: "ri--link-m",
+};
 ---
 
 <div class="space-y-6">
@@ -85,10 +93,10 @@
           return;
         }
         showError(null);
-        // Using encodeURIComponent to handle utf-8 before base64
-        const str = input.value;
-        const encoded = btoa(unescape(encodeURIComponent(str)));
-        output.value = encoded;
+        const bytes = new TextEncoder().encode(input.value);
+        let binary = "";
+        bytes.forEach((b) => (binary += String.fromCharCode(b)));
+        output.value = btoa(binary);
       } catch (err: any) {
         showError('Error encoding text: ' + (err.message || String(err)));
       }
@@ -102,9 +110,9 @@
           return;
         }
         showError(null);
-        const str = input.value;
-        const decoded = decodeURIComponent(escape(atob(str)));
-        output.value = decoded;
+        const binary = atob(input.value);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        output.value = new TextDecoder().decode(bytes);
       } catch (err) {
         showError('Invalid Base64 string. Make sure the input is a valid Base64 encoded string.');
       }

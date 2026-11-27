@@ -1,41 +1,32 @@
-## 🚀 Project Structure
+# AGENTS.md
 
-## 🛠️ Tech Stack
+Astro + Cloudflare + Bun. Static assets in `public/`, pages in `src/pages/`.
 
-- Astro
-- Cloudflare
-- Bun
+## Tools
 
-Inside of your Astro project, you'll see the following folders and files:
+Each tool is self-contained in `src/components/tools/*.astro` with co-located metadata:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```astro
+---
+export const metadata = { id: "base64", name: "...", description: "...", icon: "ri--..." };
+---
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+`src/components/tools/registry.ts` auto-discovers them via `import.meta.glob("./*.astro")`.
+To add a tool: invoke the `new-tool` skill (agent scaffolds
+`src/components/tools/<Name>Tool.astro` with `metadata` export).
+No manual listing elsewhere.
+Pages `src/pages/tools/index.astro` and `src/pages/tools/[id].astro` read from the registry.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Commands
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `bun install` — install dependencies
+- `bun dev` — local dev server (`localhost:4321`)
+- `bun run build` — production build
 
-## 🧞 Commands
+## Agent Rules
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Do NOT run build on every code change. Only when explicitly asked.
+- Do NOT start the dev server yourself. The user runs it.
+- Use the `browse` tool for verification when needed.
+- Always run `bunx astro check` to verify changes. Fix all errors and warnings.
