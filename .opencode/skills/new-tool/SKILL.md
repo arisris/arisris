@@ -13,8 +13,11 @@ Pages `src/pages/tools/index.astro` and `src/pages/tools/[id].astro` read from t
 ## Steps
 
 1. Derive the file name from the kebab-case id:
-   `src/components/tools/<PascalCase>Tool.astro`
-   (e.g. `json-formatter` → `JsonFormatterTool.astro`).
+   `src/components/tools/<kebab-case-id>-tool.astro`
+   (e.g. `json-formatter` → `json-formatter-tool.astro`,
+   `base64` → `base64-tool.astro`).
+   File names must be kebab-case per `AGENTS.md` (## Naming) — never
+   PascalCase/camelCase.
 2. Scaffold from `references/tool-template.md`: fill in `metadata`,
    prefix element ids with the tool id, implement the real UI + logic
    (no TODO stubs unless the user asks for one).
